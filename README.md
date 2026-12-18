@@ -24,5 +24,3 @@ K-Means dan Ward dibandingkan menggunakan Silhouette, Calinski–Harabasz, Davie
 | Marvelio Jonathan Wijaya | 5052241017 | Menyusun kode, mempersiapkan README dan dokumen untuk di-push ke GitHub, serta menyusun infografis. |
 | Yafi Muhammad Faldin | 5052241026 | Membantu menyusun infografis dan konsep infografis. |
 
-## Status
-Notebook dan infografis belum diunggah pada commit awal ini.
