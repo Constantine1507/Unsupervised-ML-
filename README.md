@@ -18,7 +18,11 @@ K-Means dan Ward dibandingkan menggunakan Silhouette, Calinski–Harabasz, Davie
 - Cara verifikasi: Cek kualitas infografis akhir.
 
 ## Anggota dan kontribusi
-Pembagian kontribusi aktual menunggu konfirmasi tim.
+| Nama | NRP | Kontribusi |
+| --- | --- | --- |
+| Constantine Calvin Gosal Jo | 5052241010 | Membantu menyusun infografis, konsep kode, dan repositori GitHub. |
+| Marvelio Jonathan Wijaya | 5052241017 | Menyusun kode, mempersiapkan README dan dokumen untuk di-push ke GitHub, serta menyusun infografis. |
+| Yafi Muhammad Faldin | 5052241026 | Membantu menyusun infografis dan konsep infografis. |
 
 ## Status
 Notebook dan infografis belum diunggah pada commit awal ini.
