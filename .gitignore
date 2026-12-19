@@ -1,0 +1,7 @@
+# Grafik hasil notebook (dibuat otomatis saat notebook dijalankan)
+figures/
+
+# Python / Jupyter
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
