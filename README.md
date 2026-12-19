@@ -12,10 +12,13 @@ K-Means dan Ward dibandingkan menggunakan Silhouette, Calinski–Harabasz, Davie
 [Customer Personality Analysis — Kaggle](https://www.kaggle.com/datasets/imakash3011/customer-personality-analysis).
 
 ## Penggunaan AI
-- Alat: ChatGPT.
-- Tujuan: Membantu pembuatan infografis (menentukan referensi sebagai acuan).
-- Bagian yang dibantu: Pembentukan poster.
-- Cara verifikasi: Cek kualitas infografis akhir.
+
+| Alat | Tujuan dan bagian yang dibantu |
+| --- | --- |
+| ChatGPT | Analisis awal dan perencanaan pembuatan infografis. |
+| Claude | Referensi kode akhir dan pembuatan visualisasi. |
+
+**Verifikasi oleh tim:** Pengecekan kualitas infografis akhir. Verifikasi kode dan visualisasi perlu dikonfirmasi oleh tim.
 
 ## Anggota dan kontribusi
 | Nama | NRP | Kontribusi |
