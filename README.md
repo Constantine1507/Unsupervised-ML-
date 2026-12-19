@@ -10,14 +10,14 @@ Final Project Unsupervised Machine Learning — S1 Sains Data ITS, Gasal 2026/20
 
 ## Tujuan
 
-Proyek ini bertujuan mengidentifikasi kelompok pelanggan ritel berdasarkan karakteristik ekonomi dan perilaku belanja menggunakan pendekatan unsupervised learning. Unit observasi adalah satu pelanggan.
+Proyek ini bertujuan mengidentifikasi kelompok pelanggan berdasarkan karakteristik ekonomi dan perilaku belanja menggunakan pendekatan unsupervised learning. Unit observasi adalah satu pelanggan.
 
 Pertanyaan analisis utama: **Bagaimana segmentasi pelanggan dapat membantu memahami karakteristik pelanggan, dan apakah clustering memberikan nilai tambah dibandingkan aturan sederhana dalam memilih target kampanye?**
 
 ## Metodologi
 
 1. **Persiapan data:** dari 2.240 pelanggan, empat outlier dikeluarkan sehingga tersisa 2.236 observasi. Nilai Income yang hilang ditangani dengan imputasi median.
-2. **Rekayasa fitur:** membentuk TotalSpent dan proporsi belanja atau kanal pembelian. Pendekatan ekonomi menggunakan Income, Age, TotalSpent, NumDealsPurchases, NumWebVisitsMonth, dan WineShare. Pendekatan perilaku digunakan sebagai pembanding.
+2. **Rekayasa fitur:** membentuk TotalSpent dan proporsi belanja atau kanal pembelian. Clustering menggunakan Income, Age, TotalSpent, NumDealsPurchases, NumWebVisitsMonth, dan WineShare, sedangkan proporsi kanal pembelian dan diskon dipakai untuk profil cluster.
 3. **Clustering:** fitur distandardisasi menggunakan StandardScaler. K-Means mengelompokkan pelanggan berdasarkan jarak terhadap centroid, sedangkan Agglomerative Hierarchical Clustering (Ward) menggabungkan kelompok dengan meminimalkan kenaikan variasi dalam cluster.
 4. **Evaluasi:** kandidat k=2–10 diperiksa menggunakan Silhouette (lebih tinggi lebih baik), Calinski–Harabasz (lebih tinggi lebih baik), Davies–Bouldin (lebih rendah lebih baik), dan batas ukuran cluster minimal 5%. Stabilitas diperiksa menggunakan Adjusted Rand Index (ARI) pada 30 subsampel berukuran 80%.
 5. **Interpretasi dan targeting:** profil cluster diperiksa dalam satuan asli, kemudian respons kampanye historis dibandingkan dengan aturan ranking Income dan TotalSpent pada jumlah target yang sama.
@@ -60,9 +60,9 @@ Silhouette 0,280 menunjukkan pemisahan cluster masih terbatas. Hasil juga sensit
 
 ## Sumber data
 [Customer Personality Analysis — Kaggle](https://www.kaggle.com/datasets/imakash3011/customer-personality-analysis).
- 
+
 ## Menjalankan
-1. Clone repositori ini, lalu `pip install -r requirements.txt`.
+1. Clone repositori ini (Python 3.13), lalu `pip install -r requirements.txt`.
 2. Buka notebook dari folder utama repositori dan jalankan semua cell dari atas (Restart & Run All).
 
 Grafik dibuat otomatis di folder `figures/` saat notebook dijalankan. Folder tersebut tidak disimpan di repositori.
@@ -83,10 +83,10 @@ Grafik dibuat otomatis di folder `figures/` saat notebook dijalankan. Folder ter
 
 | Alat | Tujuan dan bagian yang dibantu |
 | --- | --- |
-| ChatGPT | Membantu analisis awal dan menyusun konsep infografis. |
-| Claude | Digunakan sebagai referensi dalam penyusunan kode akhir dan pembuatan grafik. |
+| ChatGPT | Analisis awal dan perencanaan pembuatan infografis. |
+| Claude | Referensi kode akhir dan pembuatan visualisasi. |
 
-**Pengecekan oleh tim:** Tim melakukan pengecekan terhadap hasil akhir infografis sebelum dikumpulkan. Pengecekan kode dan grafik masih perlu dikonfirmasi.
+**Verifikasi oleh tim:** Pengecekan kualitas infografis akhir. Kode dijalankan ulang oleh tim dari awal dan angka pada README serta infografis dicocokkan dengan output notebook.
 
 ## Anggota dan kontribusi
 
