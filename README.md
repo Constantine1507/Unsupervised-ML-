@@ -2,6 +2,13 @@
 
 Final Project Unsupervised Machine Learning — S1 Sains Data ITS, Gasal 2026/2027.
 
+## Luaran proyek
+
+- [Notebook analisis](Unsupervised_Revisi.ipynb)
+- [Infografis final (PDF)](Infografis_Kelompok9.pdf)
+- [Dataset](marketing_campaign.csv)
+- [Visualisasi](figures/)
+
 ## Tujuan
 
 Proyek ini bertujuan mengidentifikasi kelompok pelanggan ritel berdasarkan karakteristik ekonomi dan perilaku belanja menggunakan pendekatan unsupervised learning. Unit observasi adalah satu pelanggan.
@@ -54,21 +61,6 @@ Silhouette 0,280 menunjukkan pemisahan cluster masih terbatas. Hasil juga sensit
 
 ## Sumber data
 [Customer Personality Analysis — Kaggle](https://www.kaggle.com/datasets/imakash3011/customer-personality-analysis).
-## Menjalankan
-1. Clone repositori ini, lalu `pip install -r requirements.txt`.
-2. Buka notebook dari folder utama repositori dan jalankan semua cell dari atas (Restart & Run All).
-
-Grafik dibuat otomatis di folder `figures/` saat notebook dijalankan (folder ini tidak disimpan di repositori).
-
-## Struktur
-```
-.
-├── README.md
-├── requirements.txt
-├── Unsupervised_Revisi.ipynb
-├── data/marketing_campaign.csv
-└── figures/   (dibuat otomatis saat notebook dijalankan)
-```
 ## Penggunaan AI
 
 | Alat | Tujuan dan bagian yang dibantu |
@@ -79,20 +71,30 @@ Grafik dibuat otomatis di folder `figures/` saat notebook dijalankan (folder ini
 **Verifikasi oleh tim:** Pengecekan kualitas infografis akhir. Verifikasi kode dan visualisasi perlu dikonfirmasi oleh tim.
 
 ## Anggota dan kontribusi
+
 | Nama | NRP | Kontribusi |
 | --- | --- | --- |
-| Constantine Calvin Gosal Jo | 5052241010 | Membantu menyusun infografis, konsep kode, dan repositori GitHub. |
-| Marvelio Jonathan Wijaya | 5052241017 | Menyusun kode, mempersiapkan README dan dokumen untuk di-push ke GitHub, serta menyusun infografis. |
-| Yafi Muhammad Faldin | 5052241026 | Membantu menyusun infografis dan konsep infografis. |
+| Constantine Calvin Gosal Jo | 5052241010 | Membuat konsep kode awal, menentukan metrik evaluasi, menyusun infografis, dan membuat repositori GitHub. |
+| Marvelio Jonathan Wijaya | 5052241017 | Menyusun dan merapikan kode akhir, membuat konsep isi infografis, menyusun infografis, serta mempersiapkan file untuk di-push ke GitHub. |
+| Yafi Muhammad Faldin | 5052241026 | Membuat konsep kode awal, menentukan metode clustering, membuat konsep desain infografis, dan menyusun infografis. |
 
-## Menjalankan
+## Menjalankan analisis
 
-1. Clone repositori ini, lalu `pip install -r requirements.txt`.
-2. Buka notebook dari folder utama repositori dan jalankan semua cell dari atas (Restart & Run All).
+Jalankan dari folder utama repositori. Dataset menggunakan file `marketing_campaign.csv` yang tersedia di root.
 
-Grafik tersedia di folder `figures/` dan dibuat otomatis saat notebook dijalankan.
+```bash
+git clone https://github.com/Constantine1507/Unsupervised-ML-.git
+cd Unsupervised-ML-
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m ipykernel install --user --name usml-kelompok9
+```
 
-## Struktur
+Buka notebook dengan Jupyter atau VS Code yang mendukung notebook, pilih kernel usml-kelompok9, lalu Restart & Run All. Grafik yang sudah dipublikasikan tersedia di figures/. Notebook dapat menghasilkan ulang grafik sesuai kode yang dijalankan. Versi Python dan kompatibilitas dependensi perlu dikonfirmasi melalui eksekusi bersih; belum ada klaim bahwa pengujian tersebut telah selesai.
+
+## Struktur repositori
 
 ```text
 .
@@ -102,5 +104,25 @@ Grafik tersedia di folder `figures/` dan dibuat otomatis saat notebook dijalanka
 ├── Unsupervised_Revisi.ipynb
 ├── marketing_campaign.csv
 ├── Infografis_Kelompok9.pdf
-└── figures/   (visualisasi hasil analisis)
+└── figures/ (14 visualisasi)
 ```
+
+## Visualisasi utama
+
+### Evaluasi clustering
+
+![Metrik terhadap k](figures/04_metrik_vs_k.png)
+
+![Stabilitas ARI](figures/07_stabilitas_ari.png)
+
+### Profil pelanggan
+
+![Profil cluster](figures/11_profil_heatmap.png)
+
+### Evaluasi targeting
+
+![Perbandingan strategi](figures/14_respons_strategi.png)
+
+## Pemeriksaan reproduksi
+
+Setelah menjalankan notebook, cocokkan jumlah observasi, ukuran cluster, Silhouette, ARI, dan respons kampanye dengan tabel hasil di atas serta infografis. Catat versi Python dan library aktual dengan `python --version` dan `python -m pip freeze`. Jangan menyatakan hasil terverifikasi sebelum pemeriksaan selesai.
