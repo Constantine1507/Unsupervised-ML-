@@ -54,7 +54,21 @@ Silhouette 0,280 menunjukkan pemisahan cluster masih terbatas. Hasil juga sensit
 
 ## Sumber data
 [Customer Personality Analysis — Kaggle](https://www.kaggle.com/datasets/imakash3011/customer-personality-analysis).
+## Menjalankan
+1. Clone repositori ini, lalu `pip install -r requirements.txt`.
+2. Buka notebook dari folder utama repositori dan jalankan semua cell dari atas (Restart & Run All).
 
+Grafik dibuat otomatis di folder `figures/` saat notebook dijalankan (folder ini tidak disimpan di repositori).
+
+## Struktur
+```
+.
+├── README.md
+├── requirements.txt
+├── Unsupervised_Revisi.ipynb
+├── data/marketing_campaign.csv
+└── figures/   (dibuat otomatis saat notebook dijalankan)
+```
 ## Penggunaan AI
 
 | Alat | Tujuan dan bagian yang dibantu |
