@@ -7,7 +7,6 @@ Final Project Unsupervised Machine Learning — S1 Sains Data ITS, Gasal 2026/20
 - [Notebook analisis](Unsupervised_Revisi.ipynb)
 - [Infografis final (PDF)](Infografis_Kelompok9.pdf)
 - [Dataset](marketing_campaign.csv)
-- [Visualisasi](figures/)
 
 ## Tujuan
 
@@ -66,7 +65,7 @@ Silhouette 0,280 menunjukkan pemisahan cluster masih terbatas. Hasil juga sensit
 1. Clone repositori ini, lalu `pip install -r requirements.txt`.
 2. Buka notebook dari folder utama repositori dan jalankan semua cell dari atas (Restart & Run All).
 
-Grafik dibuat otomatis di folder `figures/` saat notebook dijalankan. Grafik hasil analisis juga tersedia di repositori.
+Grafik dibuat otomatis di folder `figures/` saat notebook dijalankan. Folder tersebut tidak disimpan di repositori.
 
 ## Struktur
 ```
@@ -84,10 +83,10 @@ Grafik dibuat otomatis di folder `figures/` saat notebook dijalankan. Grafik has
 
 | Alat | Tujuan dan bagian yang dibantu |
 | --- | --- |
-| ChatGPT | Analisis awal dan perencanaan pembuatan infografis. |
-| Claude | Referensi kode akhir dan pembuatan visualisasi. |
+| ChatGPT | Membantu analisis awal dan menyusun konsep infografis. |
+| Claude | Digunakan sebagai referensi dalam penyusunan kode akhir dan pembuatan grafik. |
 
-**Verifikasi oleh tim:** Pengecekan kualitas infografis akhir. Verifikasi kode dan visualisasi perlu dikonfirmasi oleh tim.
+**Pengecekan oleh tim:** Tim melakukan pengecekan terhadap hasil akhir infografis sebelum dikumpulkan. Pengecekan kode dan grafik masih perlu dikonfirmasi.
 
 ## Anggota dan kontribusi
 
@@ -96,19 +95,3 @@ Grafik dibuat otomatis di folder `figures/` saat notebook dijalankan. Grafik has
 | Constantine Calvin Gosal Jo | 5052241010 | Membuat konsep kode awal, menentukan metrik evaluasi, menyusun infografis, dan membuat repositori GitHub. |
 | Marvelio Jonathan Wijaya | 5052241017 | Menyusun dan merapikan kode akhir, membuat konsep isi infografis, menyusun infografis, serta mempersiapkan file untuk di-push ke GitHub. |
 | Yafi Muhammad Faldin | 5052241026 | Membuat konsep kode awal, menentukan metode clustering, membuat konsep desain infografis, dan menyusun infografis. |
-
-## Visualisasi utama
-
-### Evaluasi clustering
-
-![Metrik terhadap k](figures/04_metrik_vs_k.png)
-
-![Stabilitas ARI](figures/07_stabilitas_ari.png)
-
-### Profil pelanggan
-
-![Profil cluster](figures/11_profil_heatmap.png)
-
-### Evaluasi targeting
-
-![Perbandingan strategi](figures/14_respons_strategi.png)
