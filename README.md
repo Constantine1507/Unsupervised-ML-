@@ -85,3 +85,22 @@ Grafik dibuat otomatis di folder `figures/` saat notebook dijalankan (folder ini
 | Marvelio Jonathan Wijaya | 5052241017 | Menyusun kode, mempersiapkan README dan dokumen untuk di-push ke GitHub, serta menyusun infografis. |
 | Yafi Muhammad Faldin | 5052241026 | Membantu menyusun infografis dan konsep infografis. |
 
+## Menjalankan
+
+1. Clone repositori ini, lalu `pip install -r requirements.txt`.
+2. Buka notebook dari folder utama repositori dan jalankan semua cell dari atas (Restart & Run All).
+
+Grafik tersedia di folder `figures/` dan dibuat otomatis saat notebook dijalankan.
+
+## Struktur
+
+```text
+.
+├── README.md
+├── .gitignore
+├── requirements.txt
+├── Unsupervised_Revisi.ipynb
+├── marketing_campaign.csv
+├── Infografis_Kelompok9.pdf
+└── figures/   (visualisasi hasil analisis)
+```
