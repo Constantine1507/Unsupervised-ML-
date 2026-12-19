@@ -61,6 +61,25 @@ Silhouette 0,280 menunjukkan pemisahan cluster masih terbatas. Hasil juga sensit
 
 ## Sumber data
 [Customer Personality Analysis — Kaggle](https://www.kaggle.com/datasets/imakash3011/customer-personality-analysis).
+ 
+## Menjalankan
+1. Clone repositori ini, lalu `pip install -r requirements.txt`.
+2. Buka notebook dari folder utama repositori dan jalankan semua cell dari atas (Restart & Run All).
+
+Grafik dibuat otomatis di folder `figures/` saat notebook dijalankan. Grafik hasil analisis juga tersedia di repositori.
+
+## Struktur
+```
+.
+├── README.md
+├── .gitignore
+├── requirements.txt
+├── Unsupervised_Revisi.ipynb
+├── marketing_campaign.csv
+├── Infografis_Kelompok9.pdf
+└── figures/   (dibuat otomatis saat notebook dijalankan)
+```
+
 ## Penggunaan AI
 
 | Alat | Tujuan dan bagian yang dibantu |
@@ -78,35 +97,6 @@ Silhouette 0,280 menunjukkan pemisahan cluster masih terbatas. Hasil juga sensit
 | Marvelio Jonathan Wijaya | 5052241017 | Menyusun dan merapikan kode akhir, membuat konsep isi infografis, menyusun infografis, serta mempersiapkan file untuk di-push ke GitHub. |
 | Yafi Muhammad Faldin | 5052241026 | Membuat konsep kode awal, menentukan metode clustering, membuat konsep desain infografis, dan menyusun infografis. |
 
-## Menjalankan analisis
-
-Jalankan dari folder utama repositori. Dataset menggunakan file `marketing_campaign.csv` yang tersedia di root.
-
-```bash
-git clone https://github.com/Constantine1507/Unsupervised-ML-.git
-cd Unsupervised-ML-
-python -m venv .venv
-# Windows: .venv\Scripts\activate
-# macOS/Linux: source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m ipykernel install --user --name usml-kelompok9
-```
-
-Buka notebook dengan Jupyter atau VS Code yang mendukung notebook, pilih kernel usml-kelompok9, lalu Restart & Run All. Grafik yang sudah dipublikasikan tersedia di figures/. Notebook dapat menghasilkan ulang grafik sesuai kode yang dijalankan. Versi Python dan kompatibilitas dependensi perlu dikonfirmasi melalui eksekusi bersih; belum ada klaim bahwa pengujian tersebut telah selesai.
-
-## Struktur repositori
-
-```text
-.
-├── README.md
-├── .gitignore
-├── requirements.txt
-├── Unsupervised_Revisi.ipynb
-├── marketing_campaign.csv
-├── Infografis_Kelompok9.pdf
-└── figures/ (14 visualisasi)
-```
-
 ## Visualisasi utama
 
 ### Evaluasi clustering
@@ -122,7 +112,3 @@ Buka notebook dengan Jupyter atau VS Code yang mendukung notebook, pilih kernel 
 ### Evaluasi targeting
 
 ![Perbandingan strategi](figures/14_respons_strategi.png)
-
-## Pemeriksaan reproduksi
-
-Setelah menjalankan notebook, cocokkan jumlah observasi, ukuran cluster, Silhouette, ARI, dan respons kampanye dengan tabel hasil di atas serta infografis. Catat versi Python dan library aktual dengan `python --version` dan `python -m pip freeze`. Jangan menyatakan hasil terverifikasi sebelum pemeriksaan selesai.
