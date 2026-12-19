@@ -3,10 +3,54 @@
 Final Project Unsupervised Machine Learning — S1 Sains Data ITS, Gasal 2026/2027.
 
 ## Tujuan
-Segmentasi pelanggan berdasarkan karakteristik ekonomi dan perilaku belanja serta evaluasi manfaat clustering untuk targeting kampanye.
 
-## Metode dan hasil
-K-Means dan Ward dibandingkan menggunakan Silhouette, Calinski–Harabasz, Davies–Bouldin dan stabilitas ARI. Dari 2.240 pelanggan, 2.236 digunakan. K-Means k=3 menghasilkan Silhouette 0,280 dan ARI stabilitas 0,974. High Spenders menyumbang 65,39% pengeluaran. Respons historis Top 700 TotalSpent (25,43%) melampaui High Spenders (23,29%). Hasil perlu divalidasi melalui A/B testing.
+Proyek ini bertujuan mengidentifikasi kelompok pelanggan ritel berdasarkan karakteristik ekonomi dan perilaku belanja menggunakan pendekatan unsupervised learning. Unit observasi adalah satu pelanggan.
+
+Pertanyaan analisis utama: **Bagaimana segmentasi pelanggan dapat membantu memahami karakteristik pelanggan, dan apakah clustering memberikan nilai tambah dibandingkan aturan sederhana dalam memilih target kampanye?**
+
+## Metodologi
+
+1. **Persiapan data:** dari 2.240 pelanggan, empat outlier dikeluarkan sehingga tersisa 2.236 observasi. Nilai Income yang hilang ditangani dengan imputasi median.
+2. **Rekayasa fitur:** membentuk TotalSpent dan proporsi belanja atau kanal pembelian. Pendekatan ekonomi menggunakan Income, Age, TotalSpent, NumDealsPurchases, NumWebVisitsMonth, dan WineShare. Pendekatan perilaku digunakan sebagai pembanding.
+3. **Clustering:** fitur distandardisasi menggunakan StandardScaler. K-Means mengelompokkan pelanggan berdasarkan jarak terhadap centroid, sedangkan Agglomerative Hierarchical Clustering (Ward) menggabungkan kelompok dengan meminimalkan kenaikan variasi dalam cluster.
+4. **Evaluasi:** kandidat k=2–10 diperiksa menggunakan Silhouette (lebih tinggi lebih baik), Calinski–Harabasz (lebih tinggi lebih baik), Davies–Bouldin (lebih rendah lebih baik), dan batas ukuran cluster minimal 5%. Stabilitas diperiksa menggunakan Adjusted Rand Index (ARI) pada 30 subsampel berukuran 80%.
+5. **Interpretasi dan targeting:** profil cluster diperiksa dalam satuan asli, kemudian respons kampanye historis dibandingkan dengan aturan ranking Income dan TotalSpent pada jumlah target yang sama.
+
+## Hasil dan pembahasan
+
+K-Means k=3 dipilih berdasarkan gabungan kualitas pemisahan, stabilitas, ukuran kelompok, dan interpretabilitas bisnis, bukan semata-mata skor tertinggi.
+
+| Indikator | Hasil |
+| --- | ---: |
+| Silhouette | 0,280 |
+| Calinski–Harabasz | 928,6 |
+| Davies–Bouldin | 1,324 |
+| Rata-rata ARI K-Means | 0,974 |
+| Rata-rata ARI Ward | 0,492 |
+
+| Segmen | Jumlah | Proporsi pelanggan | Kontribusi belanja | Respons kampanye |
+| --- | ---: | ---: | ---: | ---: |
+| Low Spenders | 706 | 31,6% | 5,51% | 10,91% |
+| Mid Spenders | 830 | 37,1% | 29,10% | 11,33% |
+| High Spenders | 700 | 31,3% | 65,39% | 23,29% |
+
+High Spenders memiliki kontribusi pengeluaran dan respons kampanye tertinggi di antara ketiga segmen. Namun, hal tersebut belum membuktikan bahwa clustering merupakan strategi targeting terbaik.
+
+### Perbandingan strategi targeting
+
+| Strategi | Jumlah target | Respons historis |
+| --- | ---: | ---: |
+| K-Means High Spenders | 700 | 23,29% |
+| Top 700 Income | 700 | 23,71% |
+| Top 700 TotalSpent | 700 | 25,43% |
+
+Rata-rata respons seluruh pelanggan adalah 14,9%. Ranking TotalSpent menghasilkan respons historis 2,14 poin persentase lebih tinggi daripada K-Means High Spenders.
+
+## Rekomendasi dan keterbatasan
+
+Gunakan clustering untuk memahami profil pelanggan dan merancang pesan pemasaran yang sesuai dengan masing-masing segmen. Untuk pemilihan target kampanye secara langsung, ranking TotalSpent merupakan alternatif sederhana yang layak diuji.
+
+Silhouette 0,280 menunjukkan pemisahan cluster masih terbatas. Hasil juga sensitif terhadap pilihan scaling (ARI StandardScaler vs RobustScaler sebesar 0,522). Perbandingan respons bersifat deskriptif historis, bukan bukti kausal atau jaminan performa masa depan. Lakukan validasi pada data baru dan A/B testing sebelum penerapan kampanye.
 
 ## Sumber data
 [Customer Personality Analysis — Kaggle](https://www.kaggle.com/datasets/imakash3011/customer-personality-analysis).
